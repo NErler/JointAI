@@ -499,10 +499,16 @@ cases <- list(
     ),
     # the survival model: its linear predictor is tested in
     # test-ranef_survival.R
-    not_compared = 'Surv(futime, status != "censored")',
-    known_bug = paste(
-      "complete binary factors without a model (center) are coded 1/2 in the",
-      "data matrices, other binary factors 0/1 (completed_data() assumes 0/1)"
+    not_compared = 'Surv(futime, status != "censored")'
+  ),
+  # as.numeric() of a binary factor is 1 or 2 in R; in the data matrices the
+  # factor is coded 0/1, so JAGS has to add 1
+  as_numeric_of_binary_factor = list(
+    call = quote(lm_imp(y ~ C1 + I(as.numeric(B2) * C1), data = wideDF)),
+    design = ~ C1 + I(as.numeric(B2) * C1),
+    submodels = list(
+      y = submodel("identity", "lvlone"),
+      B2 = submodel("logit", "lvlone")
     )
   )
 )
