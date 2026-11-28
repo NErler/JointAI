@@ -17,8 +17,9 @@ a call (language object)
 }
 \description{
 The call is taken from the formula; \code{I()} is removed, \code{as.numeric(x)} is
-replaced by \code{(x)} (factors are stored as numbers in the data matrices), and
-each variable is replaced by the reference to its column in the data
-matrices. Only functions that JAGS knows are allowed.
+replaced by \code{(x)}, or \code{(x + 1)} for a binary factor (factors are stored as
+numbers in the data matrices, binary factors as 0/1, while \code{as.numeric()}
+gives 1, 2, ... in R), and each variable is replaced by the reference to its
+column in the data matrices. Only functions that JAGS knows are allowed.
 }
 \keyword{internal}

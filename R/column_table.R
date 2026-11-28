@@ -72,6 +72,8 @@
 #'   * `added`: whether the column was added as part of a computed
 #'     interaction (it is not a column of `model.matrix()` of any formula),
 #'   * `scalable`: whether the column can be scaled,
+#'   * `binary_factor`: whether the column is a variable that is a binary
+#'     factor (coded 0/1 in the data matrices),
 #'   * `parts`: a list with, per row, one element per call of the term, which
 #'     describes which column of the coding of that call the column uses (see
 #'     [get_column_parts()]).
@@ -114,13 +116,7 @@ get_column_table <- function(
   # describe, for each call of the term of a column, which of the columns of
   # that call's own coding the column uses (needed to write the column in
   # JAGS)
-  columns$parts <- get_column_parts(
-    columns,
-    terms_list,
-    refs,
-    data,
-    modelled = names(models)
-  )
+  columns$parts <- get_column_parts(columns, terms_list, refs, data)
 
   # mark the dummy variables, functions and interactions of incomplete
   # variables: JAGS computes them from the (imputed) variables
@@ -174,6 +170,17 @@ get_column_table <- function(
       ))
     )
   }
+
+  # mark the variables that are binary factors: they are coded 0/1 in the
+  # data matrices, but as.numeric() gives 1 and 2 in R (see
+  # prepare_jags_call())
+  columns$binary_factor <- columns$kind == "variable" &
+    vapply(
+      columns$column,
+      function(x) is.factor(data[[x]]) && nlevels(data[[x]]) == 2L,
+      logical(1L),
+      USE.NAMES = FALSE
+    )
 
   rownames(columns) <- NULL
   columns
@@ -652,15 +659,13 @@ get_column_level <- function(vars, variable_levels, data_structure) {
 #' @param refs a list with the reference categories of the factors, as
 #'        obtained from `get_refs()`
 #' @param data a `data.frame`
-#' @param modelled the names of the variables that have a model (their factors
-#'        are coded differently in the data matrices)
 #'
 #' @returns a list with one element per row of `columns`; each element is a
 #'   list of parts, one per call of the term, as created by
 #'   [get_call_codings()] and [select_part()]
 #' @keywords internal
 #'
-get_column_parts <- function(columns, terms_list, refs, data, modelled) {
+get_column_parts <- function(columns, terms_list, refs, data) {
   contr_matrices <- if (length(refs) > 0L) lapply(refs, attr, "contr_matrix")
 
   # start with the column itself as its only part (the intercept has none)
@@ -679,7 +684,7 @@ get_column_parts <- function(columns, terms_list, refs, data, modelled) {
   from_term <- logical(nrow(columns))
   for (tt in terms_list) {
     model_frame <- model.frame(tt, data = data, na.action = na.pass)
-    term_parts <- get_term_parts(tt, model_frame, contr_matrices, modelled)
+    term_parts <- get_term_parts(tt, model_frame, contr_matrices)
     rows <- match(names(term_parts), columns$column)
     for (k in which(!is.na(rows) & !from_term[rows])) {
       parts[[rows[k]]] <- term_parts[[k]]
@@ -711,14 +716,13 @@ get_column_parts <- function(columns, terms_list, refs, data, modelled) {
 #' @param model_frame the model frame of the formula (`model.frame()` of `tt`)
 #' @param contr_matrices a named list with the contrast matrices of the factors
 #'        (from `refs`), or `NULL`
-#' @param modelled the names of the variables that have a model
 #'
 #' @returns a list with one element per column of the terms (named by the
 #'   column, as `model.matrix()` names it), each a list of the parts of the
 #'   column, one per call of the term
 #' @keywords internal
 #'
-get_term_parts <- function(tt, model_frame, contr_matrices, modelled) {
+get_term_parts <- function(tt, model_frame, contr_matrices) {
   codes <- get_coding_codes(tt, model_frame)
 
   out <- list()
@@ -726,13 +730,7 @@ get_term_parts <- function(tt, model_frame, contr_matrices, modelled) {
     # the coding of each call of the term, and its number of columns
     calls <- rownames(codes)[codes[, term] > 0L]
     codings <- lapply(calls, function(call) {
-      get_call_codings(
-        call,
-        codes[call, term],
-        model_frame,
-        contr_matrices,
-        modelled
-      )
+      get_call_codings(call, codes[call, term], model_frame, contr_matrices)
     })
     n_columns <- vapply(codings, function(x) length(x$names), integer(1L))
 
@@ -827,7 +825,6 @@ is_factor_like <- function(x) {
 #' @param model_frame the model frame of the formula
 #' @param contr_matrices a named list with the contrast matrices of the factors
 #'        (from `refs`), or `NULL`
-#' @param modelled the names of the variables that have a model
 #'
 #' @returns a list with the elements `call`, `type` (`"factor"`, `"matrix"`
 #'   or `"value"`), `names` (the suffixes that `model.matrix()` adds to the
@@ -836,28 +833,10 @@ is_factor_like <- function(x) {
 #'   that stands for each category in the data matrices)
 #' @keywords internal
 #'
-get_call_codings <- function(
-  call,
-  code,
-  model_frame,
-  contr_matrices,
-  modelled
-) {
+get_call_codings <- function(call, code, model_frame, contr_matrices) {
   x <- model_frame[[call]]
 
   if (is_factor_like(x)) {
-    # the numbers of the categories in the data matrices: logical variables
-    # are 0/1; factors with a model are coded as JAGS needs them (binary: 0/1,
-    # otherwise 1, 2, ...; prep_covoutcomes()), other factors by data.matrix()
-    # (1, 2, ...)
-    codes <- if (is.logical(x)) {
-      c(0, 1)
-    } else if (call %in% modelled && nlevels(as.factor(x)) == 2L) {
-      c(0, 1)
-    } else {
-      seq_len(nlevels(as.factor(x)))
-    }
-
     # the categories: model.matrix() codes a logical variable always with the
     # categories FALSE and TRUE (also when one of them does not occur)
     x <- if (is.logical(x)) {
@@ -865,6 +844,11 @@ get_call_codings <- function(
     } else {
       as.factor(x)
     }
+
+    # the numbers of the categories in the data matrices, as JAGS needs them:
+    # binary 0/1, otherwise 1, 2, ... (prep_covoutcomes() for factors with a
+    # model, recode_binary_factor_columns() for the others)
+    codes <- if (nlevels(x) == 2L) c(0, 1) else seq_len(nlevels(x))
 
     # a factor: indicators, the contrasts given in refs, or the contrasts of
     # the factor (as model.matrix() uses them)

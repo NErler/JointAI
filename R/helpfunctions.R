@@ -630,6 +630,8 @@ get_matgk <- function(
     refs = Mlist$refs,
     terms_list = Mlist$terms_list
   )
+  # binary factors are coded 0/1, as in the data matrices (divide_matrices())
+  dsgn_mat <- recode_binary_factor_columns(dsgn_mat, gk_data)
 
   dsgn_mat_new <- matrix(
     nrow = length(rows) * length(gkx),

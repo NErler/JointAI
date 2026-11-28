@@ -186,6 +186,9 @@ divide_matrices <- function(
     refs = refs,
     terms_list = terms_list
   )
+  # factors that are variables of a model frame are coded 1, 2, ...; binary
+  # factors have to be 0/1, as the factors with a model in Y
+  X2 <- recode_binary_factor_columns(X2, data)
 
   # The design matrix only has an intercept column if one of the formulas has
   # an intercept. The covariate models need it also when the analysis model

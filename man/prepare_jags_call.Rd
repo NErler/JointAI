@@ -4,16 +4,20 @@
 \alias{prepare_jags_call}
 \title{Prepare a call of a formula for JAGS}
 \usage{
-prepare_jags_call(expr, column)
+prepare_jags_call(expr, column, binary_factors = character(0L))
 }
 \arguments{
 \item{expr}{a call, name or constant}
 
 \item{column}{the name of the column that is computed (for messages)}
+
+\item{binary_factors}{the names of the variables that are binary factors
+(coded 0/1 in the data matrices)}
 }
 \value{
-\code{expr} without \code{I()}, with \code{as.numeric(x)} replaced by \code{(x)}; an
-error for functions that JAGS does not know and for text
+\code{expr} without \code{I()}, with \code{as.numeric(x)} replaced by \code{(x)}, or
+by \code{(x + 1)} if \code{x} is a binary factor (so that the value is 1 or 2, as in
+R); an error for functions that JAGS does not know and for text
 }
 \description{
 Prepare a call of a formula for JAGS
