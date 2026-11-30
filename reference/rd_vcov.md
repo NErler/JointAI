@@ -70,8 +70,8 @@ rd_vcov(mod)
 #> $id
 #>                                   y           y
 #>                         (Intercept)        time
-#>           y (Intercept)  18.3264398  -1.2592139
-#>           y        time  -1.2592139   0.5162294
+#>           y (Intercept)   18.304515   -1.208396
+#>           y        time   -1.208396    0.498243
 #> 
 # }
 ```
