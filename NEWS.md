@@ -29,7 +29,8 @@
 ## Bug fixes
 * `as.numeric()` of an incomplete binary factor in a formula (e.g.,
   `y ~ C1 + I(as.numeric(B2) * C1)`) was computed as 0/1 in JAGS instead of
-  1/2 as in R, so that a different model was fitted without a warning.
+  1/2 as in R, so that a different model was fitted without a warning
+  (also in the survival model of joint models).
   All binary factors are now coded 0/1 in the data for JAGS (also complete
   factors without a model, which were coded 1/2), and `as.numeric()` of a
   binary factor is computed as in R.

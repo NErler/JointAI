@@ -186,8 +186,11 @@ divide_matrices <- function(
     refs = refs,
     terms_list = terms_list
   )
-  # factors that are variables of a model frame are coded 1, 2, ...; binary
-  # factors have to be 0/1, as the factors with a model in Y
+  # model_matrix_combi() adds the variables of the model frames of the later
+  # formulas (e.g., auxvars, other sub-models) that are not yet a column, with
+  # data.matrix(), which codes factors 1, 2, ... (the dummies from
+  # model.matrix() are 0/1); binary factors have to be 0/1, as the factors
+  # with a model in Y
   X2 <- recode_binary_factor_columns(X2, data)
 
   # The design matrix only has an intercept column if one of the formulas has
