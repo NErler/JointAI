@@ -1,7 +1,7 @@
 ---
 title: "After Fitting"
 subtitle: "Summary, visualization and evaluation of the results"
-date: October 31, 2026
+date: December 01, 2026
 output:
   rmarkdown::html_vignette:
     toc: true
@@ -203,16 +203,16 @@ summary(mod13a)
 #> 
 #> 
 #> Posterior summary:
-#>                Mean     SD  2.5%  97.5% tail-prob. GR-crit MCE/SD
-#> (Intercept)  81.077 9.6921 61.66 99.602      0.000   1.011 0.0258
-#> genderfemale  0.368 2.6138 -4.74  5.594      0.871   0.999 0.0258
-#> WC            0.306 0.0736  0.16  0.448      0.000   1.012 0.0259
-#> alc>=1        6.365 2.4692  1.38 10.897      0.016   1.006 0.0291
-#> creat         7.747 7.5949 -7.19 22.496      0.299   1.003 0.0264
+#>                Mean     SD   2.5%   97.5% tail-prob. GR-crit MCE/SD
+#> (Intercept)  80.956 9.8169 62.054 100.275     0.0000   1.002 0.0258
+#> genderfemale  0.358 2.5529 -4.618   5.219     0.8680   0.999 0.0258
+#> WC            0.308 0.0741  0.161   0.457     0.0000   1.001 0.0258
+#> alc>=1        6.296 2.4910  1.211  10.963     0.0133   1.018 0.0291
+#> creat         7.773 7.5969 -6.864  22.423     0.3160   1.006 0.0272
 #> 
 #> Posterior summary of residual std. deviation:
 #>           Mean    SD 2.5% 97.5% GR-crit MCE/SD
-#> sigma_SBP 14.4 0.779   13    16    1.02 0.0278
+#> sigma_SBP 14.4 0.779   13    16       1 0.0258
 #> 
 #> 
 #> MCMC settings:
@@ -249,24 +249,24 @@ summary(mod13b, missinfo = TRUE)
 #> 
 #> 
 #> Posterior summary:
-#>                       Mean      SD    2.5%   97.5% tail-prob. GR-crit MCE/SD
-#> (Intercept)      17.567738 2.30929 12.9758 21.9295      0.000    1.01 0.0271
-#> GESTBIR          -0.049258 0.04749 -0.1427  0.0472      0.312    1.00 0.0258
-#> ETHNother         0.022619 0.15328 -0.2763  0.3213      0.883    1.00 0.0269
-#> HEIGHT_M          0.000925 0.00962 -0.0174  0.0195      0.936    1.02 0.0274
-#> ns(age, df = 3)1 -0.245192 0.07574 -0.3947 -0.0950      0.000    1.00 0.0258
-#> ns(age, df = 3)2  1.939673 0.11262  1.7100  2.1489      0.000    1.00 0.0258
-#> ns(age, df = 3)3 -1.247972 0.05842 -1.3656 -1.1326      0.000    1.01 0.0258
+#>                      Mean      SD    2.5%   97.5% tail-prob. GR-crit MCE/SD
+#> (Intercept)      17.56852 2.39668 12.6048 22.2882    0.00000    1.00 0.0258
+#> GESTBIR          -0.05075 0.04902 -0.1470  0.0434    0.28933    1.00 0.0265
+#> ETHNother         0.02806 0.14964 -0.2563  0.3205    0.86133    1.00 0.0267
+#> HEIGHT_M          0.00126 0.00963 -0.0171  0.0210    0.90400    1.01 0.0292
+#> ns(age, df = 3)1 -0.24078 0.07748 -0.3899 -0.0831    0.00267    1.02 0.0258
+#> ns(age, df = 3)2  1.94060 0.11369  1.7275  2.1503    0.00000    1.01 0.0258
+#> ns(age, df = 3)3 -1.24926 0.05819 -1.3639 -1.1325    0.00000    1.01 0.0258
 #> 
 #> 
 #> Posterior summary of random effects covariance matrix:
 #>                Mean     SD  2.5% 97.5% tail-prob. GR-crit MCE/SD
-#> D_bmi_ID[1,1] 0.696 0.0781 0.552 0.858               1.02 0.0278
+#> D_bmi_ID[1,1] 0.698 0.0752 0.563 0.861                  1 0.0284
 #> 
 #> 
 #> Posterior summary of residual std. deviation:
 #>            Mean     SD  2.5% 97.5% GR-crit MCE/SD
-#> sigma_bmi 0.684 0.0119 0.662 0.709       1 0.0269
+#> sigma_bmi 0.685 0.0119 0.663 0.709       1 0.0269
 #> 
 #> 
 #> MCMC settings:
@@ -340,12 +340,12 @@ GR_crit(mod13a)
 #> Potential scale reduction factors:
 #> 
 #>              Point est. Upper C.I.
-#> (Intercept)        1.01       1.02
-#> genderfemale       1.00       1.01
-#> WC                 1.00       1.01
-#> alc>=1             1.00       1.01
-#> creat              1.00       1.00
-#> sigma_SBP          1.02       1.05
+#> (Intercept)       1.003      1.010
+#> genderfemale      0.999      0.999
+#> WC                0.999      0.999
+#> alc>=1            1.001      1.005
+#> creat             1.005      1.021
+#> sigma_SBP         1.000      1.000
 #> 
 #> Multivariate psrf
 #> 
@@ -371,12 +371,12 @@ takes the arguments of `mcmcse.mat()`.
 ``` r
 MC_error(mod13a)
 #>                est   MCSE    SD MCSE/SD
-#> (Intercept)  81.08 0.2502 9.692   0.026
-#> genderfemale  0.37 0.0675 2.614   0.026
+#> (Intercept)  80.96 0.2535 9.817   0.026
+#> genderfemale  0.36 0.0659 2.553   0.026
 #> WC            0.31 0.0019 0.074   0.026
-#> alc>=1        6.37 0.0718 2.469   0.029
-#> creat         7.75 0.2007 7.595   0.026
-#> sigma_SBP    14.40 0.0217 0.779   0.028
+#> alc>=1        6.30 0.0726 2.491   0.029
+#> creat         7.77 0.2070 7.597   0.027
+#> sigma_SBP    14.43 0.0201 0.779   0.026
 ```
 
 `MC_error()` returns an object of class `MCElist`, which is a list containing
@@ -447,10 +447,10 @@ summary(mod13c, subset = c(analysis_main = FALSE, other_models = TRUE))
 #> 
 #> Posterior summary:
 #>                  Mean     SD    2.5%   97.5% tail-prob. GR-crit MCE/SD
-#> (Intercept)   0.51390 1.5325 -2.6068  3.4078     0.7080    1.01 0.0535
-#> genderfemale -0.88236 0.3995 -1.6322 -0.0498     0.0373    1.04 0.0762
-#> WC            0.00632 0.0115 -0.0169  0.0298     0.5627    1.01 0.0375
-#> creat        -1.48151 1.2238 -3.9056  0.9785     0.2213    1.00 0.0603
+#> (Intercept)   0.58633 1.6115 -2.5734  3.8171      0.713    1.03 0.0631
+#> genderfemale -0.89139 0.4413 -1.7731 -0.0306      0.040    1.02 0.0562
+#> WC            0.00617 0.0116 -0.0165  0.0284      0.589    1.03 0.0362
+#> creat        -1.54999 1.2308 -3.9557  0.7801      0.192    1.01 0.0557
 #> 
 #> 
 #> # --------------------------------------------------------------------- #
@@ -459,13 +459,13 @@ summary(mod13c, subset = c(analysis_main = FALSE, other_models = TRUE))
 #> 
 #> Posterior summary:
 #>                   Mean       SD      2.5%    97.5% tail-prob. GR-crit MCE/SD
-#> (Intercept)   0.844704 0.076409  0.694938  0.99127      0.000       1 0.0258
-#> genderfemale -0.178815 0.022122 -0.223627 -0.13699      0.000       1 0.0258
-#> WC            0.000877 0.000772 -0.000612  0.00243      0.256       1 0.0258
+#> (Intercept)   0.844331 0.076925  0.698078  0.99914      0.000       1 0.0258
+#> genderfemale -0.177006 0.022167 -0.220652 -0.13263      0.000       1 0.0265
+#> WC            0.000871 0.000774 -0.000574  0.00234      0.257       1 0.0258
 #> 
 #> Posterior summary of residual std. deviation:
 #>              Mean      SD  2.5% 97.5% GR-crit MCE/SD
-#> sigma_creat 0.145 0.00769 0.132 0.161    1.01 0.0277
+#> sigma_creat 0.146 0.00793 0.132 0.164       1 0.0258
 #> 
 #> 
 #> # --------------------------------------------------------------------- #
@@ -473,13 +473,13 @@ summary(mod13c, subset = c(analysis_main = FALSE, other_models = TRUE))
 #> # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - #
 #> 
 #> Posterior summary:
-#>               Mean   SD  2.5%   97.5% tail-prob. GR-crit MCE/SD
-#> (Intercept)  97.41 1.52 94.48 100.469     0.0000    1.00 0.0258
-#> genderfemale -5.16 2.21 -9.38  -0.971     0.0147    1.01 0.0258
+#>               Mean   SD  2.5%  97.5% tail-prob. GR-crit MCE/SD
+#> (Intercept)  97.41 1.42 94.68 100.19    0.00000    1.01 0.0258
+#> genderfemale -5.17 2.04 -9.13  -1.05    0.00933    1.00 0.0258
 #> 
 #> Posterior summary of residual std. deviation:
 #>          Mean    SD 2.5% 97.5% GR-crit MCE/SD
-#> sigma_WC 14.5 0.785 13.2  16.3       1 0.0258
+#> sigma_WC 14.5 0.742 13.1    16    1.02 0.0258
 #> 
 #> 
 #> # ----------------------------------------------------------- #
@@ -619,11 +619,11 @@ predict(mod13a, newdata = NHANES[27, ])
 #>          SBP gender age             race   WC alc educ creat albu
 #> 392 126.6667   male  32 Mexican American 94.1  <1  low  0.83  4.2
 #>     uricacid bili occup  smoke      fit     2.5%    97.5%
-#> 392      8.7    1  <NA> former 116.3273 112.4343 120.1817
+#> 392      8.7    1  <NA> former 116.3701 112.5699 120.5274
 #> 
 #> $fitted
 #>        fit     2.5%    97.5%
-#> 1 116.3273 112.4343 120.1817
+#> 1 116.3701 112.5699 120.5274
 ```
 
 `predict()` returns a list with elements `newdata` and `fitted`:
