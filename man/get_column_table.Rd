@@ -53,6 +53,8 @@ data that the column is computed from,
 \item \code{added}: whether the column was added as part of a computed
 interaction (it is not a column of \code{model.matrix()} of any formula),
 \item \code{scalable}: whether the column can be scaled,
+\item \code{binary_factor}: whether the column is a variable that is a binary
+factor (coded 0/1 in the data matrices),
 \item \code{parts}: a list with, per row, one element per call of the term, which
 describes which column of the coding of that call the column uses (see
 \code{\link[=get_column_parts]{get_column_parts()}}).

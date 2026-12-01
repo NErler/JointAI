@@ -617,6 +617,37 @@ prep_covoutcomes <- function(dat) {
 }
 
 
+# used in divide_matrices and get_matgk (2026-11-28)
+#' Code the binary factors in a design matrix as 0/1
+#'
+#' JAGS needs binary variables coded as 0/1 and other categorical variables as
+#' 1, 2, ... (as `prep_covoutcomes()` codes the factors that have a model).
+#' `model_matrix_combi()` adds factors that are variables of a model frame
+#' (e.g., complete factors without a model that are auxiliary variables or
+#' only used in a function) with `data.matrix()`, which codes them as 1, 2, ...
+#' also when they are binary. Their columns are re-coded here, so that all
+#' factor columns of the data matrices are coded in the same way.
+#'
+#' @param mat a design matrix, as obtained from `model_matrix_combi()`
+#' @param data the `data.frame` that the design matrix was created from
+#'
+#' @returns `mat`, with the columns of binary factors coded as 0/1
+#' @keywords internal
+#'
+recode_binary_factor_columns <- function(mat, data) {
+  # the columns that are a factor variable of the data with two categories
+  is_binary_factor <- vapply(
+    colnames(mat),
+    function(x) is.factor(data[[x]]) && nlevels(data[[x]]) == 2L,
+    logical(1L)
+  )
+
+  # data.matrix() codes them 1, 2
+  mat[, is_binary_factor] <- mat[, is_binary_factor] - 1
+  mat
+}
+
+
 # * model matrix combi ---------------------------------------------------------
 
 # used in divide_matrices and get_matgk (2020-06-10)

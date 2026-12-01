@@ -82,7 +82,7 @@ for (case in names(cases)) {
         contrasts.arg = contr_matrices
       )
 
-      parts <- get_term_parts(tt, model_frame, contr_matrices, modelled = NULL)
+      parts <- get_term_parts(tt, model_frame, contr_matrices)
 
       # the parts name the same columns as model.matrix() (apart from the
       # intercept, which is not the column of a term)
@@ -115,19 +115,15 @@ test_that("get_call_codings() gives the codes of the categories", {
   # set-up: a binary factor and a factor with four categories
   model_frame <- model.frame(~ B2 + M2, data = wideDF, na.action = na.pass)
 
-  # factors with a model: binary 0/1, others 1, 2, ...
+  # all factors are coded as JAGS needs them, with or without a model:
+  # binary 0/1, others 1, 2, ...
   expect_equal(
-    get_call_codings("B2", 1L, model_frame, NULL, modelled = "B2")$codes,
+    get_call_codings("B2", 1L, model_frame, NULL)$codes,
     c(`0` = 0, `1` = 1)
   )
   expect_equal(
-    get_call_codings("M2", 1L, model_frame, NULL, modelled = "M2")$codes,
+    get_call_codings("M2", 1L, model_frame, NULL)$codes,
     c(`1` = 1, `2` = 2, `3` = 3, `4` = 4)
-  )
-  # factors without a model (data.matrix()): 1, 2, ... also when binary
-  expect_equal(
-    get_call_codings("B2", 1L, model_frame, NULL, modelled = NULL)$codes,
-    c(`0` = 1, `1` = 2)
   )
 })
 
@@ -155,7 +151,7 @@ test_that("get_column_table() has the parts of each column", {
     list(list(call = "c2", type = "value", name = "c2"))
   )
 
-  # b20:c2 is the indicator of the category 0 of b2 (b2 has a model, so the
+  # b20:c2 is the indicator of the category 0 of b2 (a binary factor, so the
   # category is coded 0 in the data matrix) times c2
   expect_equal(
     parts[["b20:c2"]],
@@ -183,7 +179,7 @@ test_that("get_column_parts() stops if a column is not a column of a term", {
   terms_list <- list(terms(~ C1 + B2))
 
   expect_error(
-    get_column_parts(columns, terms_list, refs = NULL, wideDF, modelled = NULL),
+    get_column_parts(columns, terms_list, refs = NULL, wideDF),
     "could not determine[[:space:]]+how[[:space:]]+the[[:space:]]+column"
   )
 })

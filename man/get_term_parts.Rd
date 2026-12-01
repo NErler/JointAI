@@ -4,7 +4,7 @@
 \alias{get_term_parts}
 \title{Get the parts of the columns of the terms of one formula}
 \usage{
-get_term_parts(tt, model_frame, contr_matrices, modelled)
+get_term_parts(tt, model_frame, contr_matrices)
 }
 \arguments{
 \item{tt}{the \code{terms} object of the formula}
@@ -13,8 +13,6 @@ get_term_parts(tt, model_frame, contr_matrices, modelled)
 
 \item{contr_matrices}{a named list with the contrast matrices of the factors
 (from \code{refs}), or \code{NULL}}
-
-\item{modelled}{the names of the variables that have a model}
 }
 \value{
 a list with one element per column of the terms (named by the

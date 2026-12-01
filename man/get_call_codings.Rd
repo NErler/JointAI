@@ -4,7 +4,7 @@
 \alias{get_call_codings}
 \title{Get the coding of one call of a term}
 \usage{
-get_call_codings(call, code, model_frame, contr_matrices, modelled)
+get_call_codings(call, code, model_frame, contr_matrices)
 }
 \arguments{
 \item{call}{the call as written in the formula (a row name of the \code{factors}
@@ -18,8 +18,6 @@ indicators}
 
 \item{contr_matrices}{a named list with the contrast matrices of the factors
 (from \code{refs}), or \code{NULL}}
-
-\item{modelled}{the names of the variables that have a model}
 }
 \value{
 a list with the elements \code{call}, \code{type} (\code{"factor"}, \code{"matrix"}

@@ -4,7 +4,7 @@
 \alias{get_column_parts}
 \title{Get the parts of the columns of the design matrices}
 \usage{
-get_column_parts(columns, terms_list, refs, data, modelled)
+get_column_parts(columns, terms_list, refs, data)
 }
 \arguments{
 \item{columns}{the table of the columns, as created in
@@ -17,9 +17,6 @@ from \code{get_terms_list()}}
 obtained from \code{get_refs()}}
 
 \item{data}{a \code{data.frame}}
-
-\item{modelled}{the names of the variables that have a model (their factors
-are coded differently in the data matrices)}
 }
 \value{
 a list with one element per row of \code{columns}; each element is a

@@ -219,9 +219,10 @@ get_factor_call <- function(part, setting) {
 #' Write a function of variables as JAGS expression
 #'
 #' The call is taken from the formula; `I()` is removed, `as.numeric(x)` is
-#' replaced by `(x)` (factors are stored as numbers in the data matrices), and
-#' each variable is replaced by the reference to its column in the data
-#' matrices. Only functions that JAGS knows are allowed.
+#' replaced by `(x)`, or `(x + 1)` for a binary factor (factors are stored as
+#' numbers in the data matrices, binary factors as 0/1, while `as.numeric()`
+#' gives 1, 2, ... in R), and each variable is replaced by the reference to its
+#' column in the data matrices. Only functions that JAGS knows are allowed.
 #'
 #' @param call_string the call as written in the formula (e.g., `"log(C1)"`)
 #' @param setting a list with the elements `column`, `variables`, `level`,
@@ -231,7 +232,16 @@ get_factor_call <- function(part, setting) {
 #' @keywords internal
 #'
 get_function_call <- function(call_string, setting) {
-  expr <- prepare_jags_call(str2lang(call_string), setting$column)
+  # get the variables that are binary factors (coded 0/1 in the data
+  # matrices), for the translation of as.numeric()
+  column_table <- setting$column_table
+  binary_factors <- column_table$column[which(column_table$binary_factor)]
+
+  expr <- prepare_jags_call(
+    str2lang(call_string),
+    setting$column,
+    binary_factors
+  )
 
   # replace each variable by its column in the data matrices
   replacements <- list()
@@ -247,12 +257,15 @@ get_function_call <- function(call_string, setting) {
 #'
 #' @param expr a call, name or constant
 #' @param column the name of the column that is computed (for messages)
+#' @param binary_factors the names of the variables that are binary factors
+#'        (coded 0/1 in the data matrices)
 #'
-#' @returns `expr` without `I()`, with `as.numeric(x)` replaced by `(x)`; an
-#'   error for functions that JAGS does not know and for text
+#' @returns `expr` without `I()`, with `as.numeric(x)` replaced by `(x)`, or
+#'   by `(x + 1)` if `x` is a binary factor (so that the value is 1 or 2, as in
+#'   R); an error for functions that JAGS does not know and for text
 #' @keywords internal
 #'
-prepare_jags_call <- function(expr, column) {
+prepare_jags_call <- function(expr, column, binary_factors = character(0L)) {
   if (is.character(expr)) {
     errormsg(
       "JAGS has to compute the column %s, but it compares with the text %s,
@@ -267,10 +280,14 @@ prepare_jags_call <- function(expr, column) {
 
   fun <- deparse_call(expr[[1L]])
   if (fun == "I") {
-    return(prepare_jags_call(expr[[2L]], column))
+    return(prepare_jags_call(expr[[2L]], column, binary_factors))
   }
   if (fun == "as.numeric") {
-    return(call("(", prepare_jags_call(expr[[2L]], column)))
+    x <- expr[[2L]]
+    if (is.name(x) && as.character(x) %in% binary_factors) {
+      return(call("(", call("+", x, 1)))
+    }
+    return(call("(", prepare_jags_call(x, column, binary_factors)))
   }
   if (!fun %in% jags_functions) {
     errormsg(
@@ -282,7 +299,7 @@ prepare_jags_call <- function(expr, column) {
   }
 
   for (k in seq_along(expr)[-1L]) {
-    expr[[k]] <- prepare_jags_call(expr[[k]], column)
+    expr[[k]] <- prepare_jags_call(expr[[k]], column, binary_factors)
   }
   expr
 }

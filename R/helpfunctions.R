@@ -363,6 +363,25 @@ paste_trafos <- function(Mlist, varname, index, isgk = FALSE) {
         fct <- gsub("\\)$", "", gsub("^I\\(", "", fct))
       }
 
+      # in the quadrature part: as.numeric() of a binary factor gives 1/2 in
+      # R, but binary factors are coded 0/1 in the quadrature matrices
+      # (get_matgk()), so 1 is added (remiod uses this function only outside
+      # the quadrature part, where its data matrices code complete binary
+      # factors 1/2)
+      if (isgk) {
+        for (var in vars) {
+          if (
+            is.factor(Mlist$data[[var]]) && nlevels(Mlist$data[[var]]) == 2L
+          ) {
+            fct <- gsub(
+              paste0("\\bas\\.numeric\\(", var, "\\)"),
+              paste0("(", var, " + 1)"),
+              fct
+            )
+          }
+        }
+      }
+
       # remove the "as.numeric" used for comparing factors
       fct <- gsub("\\bas.numeric\\(", "(", fct)
 
@@ -630,6 +649,8 @@ get_matgk <- function(
     refs = Mlist$refs,
     terms_list = Mlist$terms_list
   )
+  # binary factors are coded 0/1, as in the data matrices (divide_matrices())
+  dsgn_mat <- recode_binary_factor_columns(dsgn_mat, gk_data)
 
   dsgn_mat_new <- matrix(
     nrow = length(rows) * length(gkx),
