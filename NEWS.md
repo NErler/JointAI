@@ -3,6 +3,13 @@
 ## New features
 * **JointAI** now works with JAGS 5 and **rjags** 5 (see the bug fixes below
   for the details); JAGS 4 is still supported.
+  Note: JAGS 5 chooses default initial values differently from JAGS 4. For
+  some models these values can be too close to the boundary of a
+  distribution, so that JAGS cannot initialise the model (e.g., "Node
+  inconsistent with parents"). This will be addressed in a future version of
+  **JointAI**. In the meantime, if this happens, try a different value of the
+  argument `seed`, or provide initial values via the argument `inits` instead
+  of relying on the default initial values of JAGS.
 * Labelled variables (class `"haven_labelled"` from **haven**, or `"labelled"`
   from **Hmisc** and older versions of **haven**), e.g., from data imported
   from SPSS, can now be used (#17). Variables with value labels are converted
