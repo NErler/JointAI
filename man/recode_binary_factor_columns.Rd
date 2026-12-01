@@ -16,7 +16,7 @@ recode_binary_factor_columns(mat, data)
 }
 \description{
 JAGS needs binary variables coded as 0/1 and other categorical variables as
-1, 2, ... (as \code{\link[=prep_covoutcomes]{prep_covoutcomes()}} codes the factors that have a model).
+1, 2, ... (as \code{prep_covoutcomes()} codes the factors that have a model).
 \code{model_matrix_combi()} adds factors that are variables of a model frame
 (e.g., complete factors without a model that are auxiliary variables or
 only used in a function) with \code{data.matrix()}, which codes them as 1, 2, ...

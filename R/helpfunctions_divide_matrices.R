@@ -621,7 +621,7 @@ prep_covoutcomes <- function(dat) {
 #' Code the binary factors in a design matrix as 0/1
 #'
 #' JAGS needs binary variables coded as 0/1 and other categorical variables as
-#' 1, 2, ... (as [prep_covoutcomes()] codes the factors that have a model).
+#' 1, 2, ... (as `prep_covoutcomes()` codes the factors that have a model).
 #' `model_matrix_combi()` adds factors that are variables of a model frame
 #' (e.g., complete factors without a model that are auxiliary variables or
 #' only used in a function) with `data.matrix()`, which codes them as 1, 2, ...
