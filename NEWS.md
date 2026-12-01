@@ -193,9 +193,10 @@
     coefficients are named after the category they belong to (e.g., `fb`, `fc`
     instead of `f1`, `f2`). Results of such models fitted with earlier versions
     differ.
-  * In the development version, any factor with these contrasts stopped with an
-    error about the names of dummy variables. Complete factors with `contr.helmert`
-    work again, with coefficients `f1`, `f2`.
+  * In the development version after 1.1.0 (not released on CRAN), any factor
+    with these contrasts stopped with an error about the names of dummy
+    variables. Complete factors with `contr.helmert` work again, with
+    coefficients `f1`, `f2`.
 * In mixed models with random effects on two or more levels, the intercept and
   the covariates of a higher level were silently left out of the model if they
   could not be in the means of the random effects of that level. Their
