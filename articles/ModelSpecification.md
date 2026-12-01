@@ -230,13 +230,6 @@ parameters(mod2a)
 #> 8     educ   <NA>  genderfemale:smokeformer  beta[8]
 #> 9     educ   <NA> genderfemale:smokecurrent  beta[9]
 #> 10    educ   <NA>        genderfemale:creat beta[10]
-#> 11   creat   <NA>               (Intercept) alpha[1]
-#> 12   creat   <NA>              genderfemale alpha[2]
-#> 13   creat   <NA>                       age alpha[3]
-#> 14   creat   <NA>               smokeformer alpha[4]
-#> 15   creat   <NA>              smokecurrent alpha[5]
-#> 16   smoke   <NA>              genderfemale alpha[6]
-#> 17   smoke   <NA>                       age alpha[7]
 ```
 
 #### Higher level interactions
@@ -262,13 +255,6 @@ parameters(mod2b)
 #> 9     educ   <NA>          age:creat  beta[9]
 #> 10    educ   <NA>  smokeformer:creat beta[10]
 #> 11    educ   <NA> smokecurrent:creat beta[11]
-#> 12   creat   <NA>        (Intercept) alpha[1]
-#> 13   creat   <NA>       genderfemale alpha[2]
-#> 14   creat   <NA>                age alpha[3]
-#> 15   creat   <NA>        smokeformer alpha[4]
-#> 16   creat   <NA>       smokecurrent alpha[5]
-#> 17   smoke   <NA>       genderfemale alpha[6]
-#> 18   smoke   <NA>                age alpha[7]
 
 # all two- and three-way interactions:
 mod2c <- glm_imp(educ ~ gender + (age + smoke + creat)^3,
@@ -289,13 +275,6 @@ parameters(mod2c)
 #> 11    educ   <NA>     smokecurrent:creat beta[11]
 #> 12    educ   <NA>  age:smokeformer:creat beta[12]
 #> 13    educ   <NA> age:smokecurrent:creat beta[13]
-#> 14   creat   <NA>            (Intercept) alpha[1]
-#> 15   creat   <NA>           genderfemale alpha[2]
-#> 16   creat   <NA>                    age alpha[3]
-#> 17   creat   <NA>            smokeformer alpha[4]
-#> 18   creat   <NA>           smokecurrent alpha[5]
-#> 19   smoke   <NA>           genderfemale alpha[6]
-#> 20   smoke   <NA>                    age alpha[7]
 ```
 
 In **JointAI**, interactions between any variables, observed or
@@ -1041,6 +1020,8 @@ list_models(mod9b, priors = FALSE, regcoef = FALSE, otherpars = FALSE, refcat = 
 #> Linear model for "WC" 
 #>    family: gaussian 
 #>    link: identity 
+#> * Truncation:
+#>   lower limit 1e-10, upper limit 1e+10
 #> * Predictor variables:
 #>   (Intercept), genderfemale, age, educhigh
 ```

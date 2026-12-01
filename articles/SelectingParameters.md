@@ -211,13 +211,20 @@ the case for interaction terms and transformations of variables.
 ``` r
 
 head(lm2$data_list$M_lvlone)
-#>          SBP alc occup smoke    WC (Intercept) age alc>=1 smokeformer smokecurrent occuplooking for work occupnot working
-#> 10  108.0000  NA     1     1  99.0           1  35     NA          NA           NA                    NA               NA
-#> 14  105.3333   0     1     1  82.7           1  38     NA          NA           NA                    NA               NA
-#> 41  110.0000   0     3     1  94.9           1  78     NA          NA           NA                    NA               NA
-#> 77  106.0000   1     2     1  82.4           1  23     NA          NA           NA                    NA               NA
-#> 91  114.6667   0     3     1  93.1           1  40     NA          NA           NA                    NA               NA
-#> 105 139.3333   1    NA     3 105.4           1  54     NA          NA           NA                    NA               NA
+#>          SBP alc occup smoke    WC (Intercept) age alc>=1 smokeformer smokecurrent
+#> 10  108.0000  NA     1     1  99.0           1  35     NA          NA           NA
+#> 14  105.3333   0     1     1  82.7           1  38     NA          NA           NA
+#> 41  110.0000   0     3     1  94.9           1  78     NA          NA           NA
+#> 77  106.0000   1     2     1  82.4           1  23     NA          NA           NA
+#> 91  114.6667   0     3     1  93.1           1  40     NA          NA           NA
+#> 105 139.3333   1    NA     3 105.4           1  54     NA          NA           NA
+#>     occuplooking for work occupnot working
+#> 10                     NA               NA
+#> 14                     NA               NA
+#> 41                     NA               NA
+#> 77                     NA               NA
+#> 91                     NA               NA
+#> 105                    NA               NA
 ```
 
 The parameters of the models for the incomplete variables can be
@@ -273,10 +280,11 @@ list_models(lm2)
 #>    family: gaussian 
 #>    link: identity 
 #> * Predictor variables:
-#>   (Intercept), age, WC, alc>=1, smokeformer, smokecurrent, occuplooking for work, occupnot working 
+#>   (Intercept), age, WC, alc>=1, smokeformer, smokecurrent, occuplooking for 
+#>   work, occupnot working 
 #> * Regression coefficients:
 #>   beta[1:8] (normal prior(s) with mean 0 and precision 1e-04) 
-#> * Precision of  "SBP" :
+#> * Precision of "SBP":
 #>   tau_SBP (Gamma prior with shape parameter 0.01 and rate parameter 0.01)
 #> 
 #> 
@@ -285,7 +293,8 @@ list_models(lm2)
 #>    link: logit 
 #> * Reference category: "<1"
 #> * Predictor variables:
-#>   (Intercept), age, WC, smokeformer, smokecurrent, occuplooking for work, occupnot working 
+#>   (Intercept), age, WC, smokeformer, smokecurrent, occuplooking for work, 
+#>   occupnot working 
 #> * Regression coefficients:
 #>   alpha[1:7] (normal prior(s) with mean 0 and precision 1e-04) 
 #> 
@@ -319,7 +328,7 @@ list_models(lm2)
 #>   (Intercept), age 
 #> * Regression coefficients:
 #>   alpha[20:21] (normal prior(s) with mean 0 and precision 1e-04) 
-#> * Precision of  "WC" :
+#> * Precision of "WC":
 #>   tau_WC (Gamma prior with shape parameter 0.01 and rate parameter 0.01)
 ```
 
@@ -435,8 +444,9 @@ lme3b <- lme_imp(bmi ~ age + EDUC, random = ~age | ID, data = simLong, n.adapt =
                                    RinvD_main = FALSE,
                                    ranef_main = FALSE))
 #> Warning: 
-#> It is currently not possible to use "contr.poly" for incomplete categorical covariates. I will use "contr.treatment" instead.  You can specify (globally) which types of contrasts are
-#> used by changing "options('contrasts')".
+#> It is currently not possible to use "contr.poly" for incomplete categorical
+#> covariates. I will use "contr.treatment" instead.  You can specify (globally)
+#> which types of contrasts are used by changing "options('contrasts')".
 
 parameters(lme3b)
 #>    outcome outcat     varname             coef
@@ -519,8 +529,10 @@ lme4a <- lme_imp(bmi ~ age + EDUC, random = ~age | ID, data = simLong,
                  monitor_params = list(analysis_main = FALSE,
                                        other = "b_bmi_ID[5,2]"))
 #> 
-#> Note: To transform the monitored random effects and/or their covariance matrices back to the scale of the original (unscaled) covariates, the following parameters were added to the
-#> monitored parameters: "b_bmi_ID[5,1:2]", "beta[1]", "beta[2]", "beta[3]" and "beta[4]".
+#> Note: To transform the monitored random effects and/or their covariance matrices
+#> back to the scale of the original (unscaled) covariates, the following
+#> parameters were added to the monitored parameters: "b_bmi_ID[5,1:2]", "beta[1]",
+#> "beta[2]", "beta[3]" and "beta[4]".
 #> 
 #> Note: No MCMC sample will be created when n.iter is set to 0.
 
@@ -578,15 +590,15 @@ summary(lm5)
 #> 
 #> Posterior summary:
 #>                Mean      SD   2.5%   97.5% tail-prob. GR-crit MCE/SD
-#> (Intercept)  82.057 10.0852 63.433 104.247      0.000    1.07 0.0577
-#> genderfemale  0.151  2.6636 -4.851   5.371      0.993    1.00 0.0577
-#> WC            0.298  0.0741  0.159   0.433      0.000    1.12 0.0577
-#> alc>=1        6.461  2.6801  1.000  11.403      0.020    1.06 0.0684
-#> creat         7.560  8.2127 -8.060  23.864      0.380    1.00 0.0577
+#> (Intercept)  81.369 10.3207 59.404 100.189    0.00000    1.03 0.0577
+#> genderfemale  0.243  2.5931 -4.950   5.000    0.91333    1.00 0.0577
+#> WC            0.305  0.0774  0.156   0.447    0.00000    1.02 0.0577
+#> alc>=1        6.280  2.5302  1.819  10.905    0.00667    1.04 0.0612
+#> creat         7.691  7.6709 -6.256  21.746    0.34000    1.01 0.0577
 #> 
 #> Posterior summary of residual std. deviation:
 #>           Mean    SD 2.5% 97.5% GR-crit MCE/SD
-#> sigma_SBP 14.4 0.756   13    16    1.04 0.0612
+#> sigma_SBP 14.5 0.747 13.1  16.1    1.09 0.0577
 #> 
 #> 
 #> MCMC settings:
@@ -620,26 +632,26 @@ GR_crit(lm5)
 #> Potential scale reduction factors:
 #> 
 #>              Point est. Upper C.I.
-#> (Intercept)        1.02       1.07
+#> (Intercept)        1.00       1.03
 #> genderfemale       1.00       1.00
-#> WC                 1.03       1.12
-#> alc>=1             1.02       1.06
-#> creat              1.00       1.00
-#> sigma_SBP          1.01       1.04
+#> WC                 1.01       1.02
+#> alc>=1             1.01       1.04
+#> creat              1.00       1.01
+#> sigma_SBP          1.03       1.09
 #> 
 #> Multivariate psrf
 #> 
-#> 1.05
+#> 1.03
 
 # Monte Carlo Error of the MCMC sample
 MC_error(lm5)
 #>                est   MCSE     SD MCSE/SD
-#> (Intercept)  82.06 0.5823 10.085   0.058
-#> genderfemale  0.15 0.1538  2.664   0.058
-#> WC            0.30 0.0043  0.074   0.058
-#> alc>=1        6.46 0.1834  2.680   0.068
-#> creat         7.56 0.4742  8.213   0.058
-#> sigma_SBP    14.42 0.0463  0.756   0.061
+#> (Intercept)  81.37 0.5959 10.321   0.058
+#> genderfemale  0.24 0.1497  2.593   0.058
+#> WC            0.30 0.0045  0.077   0.058
+#> alc>=1        6.28 0.1548  2.530   0.061
+#> creat         7.69 0.4429  7.671   0.058
+#> sigma_SBP    14.45 0.0431  0.747   0.058
 ```
 
 When `analysis_main` was not switched on the default behaviour is that
@@ -670,17 +682,17 @@ GR_crit(lm5, subset = c(analysis_main = FALSE, other_models = TRUE))
 #> Potential scale reduction factors:
 #> 
 #>                     Point est. Upper C.I.
-#> alc: (Intercept)         1.019      1.075
-#> alc: genderfemale        1.050      1.173
-#> alc: WC                  1.007      1.022
-#> alc: creat               1.022      1.063
-#> creat: (Intercept)       1.008      1.013
-#> creat: genderfemale      0.999      1.005
-#> creat: WC                1.006      1.012
-#> WC: (Intercept)          0.999      1.006
-#> WC: genderfemale         0.997      0.999
-#> sigma_creat              0.998      0.999
-#> sigma_WC                 0.998      1.003
+#> alc: (Intercept)         1.008      1.020
+#> alc: genderfemale        1.002      1.015
+#> alc: WC                  1.015      1.043
+#> alc: creat               1.009      1.012
+#> creat: (Intercept)       1.006      1.007
+#> creat: genderfemale      0.998      1.006
+#> creat: WC                1.001      1.003
+#> WC: (Intercept)          0.996      0.996
+#> WC: genderfemale         0.999      1.007
+#> sigma_creat              1.003      1.022
+#> sigma_WC                 1.002      1.017
 #> 
 #> Multivariate psrf
 #> 
@@ -703,15 +715,15 @@ summary(lm5, subset = list(other = c('creat', 'alc>=1')))
 #> 
 #> Posterior summary:
 #>                Mean      SD   2.5%   97.5% tail-prob. GR-crit MCE/SD
-#> (Intercept)  82.057 10.0852 63.433 104.247      0.000    1.07 0.0577
-#> genderfemale  0.151  2.6636 -4.851   5.371      0.993    1.00 0.0577
-#> WC            0.298  0.0741  0.159   0.433      0.000    1.12 0.0577
-#> alc>=1        6.461  2.6801  1.000  11.403      0.020    1.06 0.0684
-#> creat         7.560  8.2127 -8.060  23.864      0.380    1.00 0.0577
+#> (Intercept)  81.369 10.3207 59.404 100.189    0.00000    1.03 0.0577
+#> genderfemale  0.243  2.5931 -4.950   5.000    0.91333    1.00 0.0577
+#> WC            0.305  0.0774  0.156   0.447    0.00000    1.02 0.0577
+#> alc>=1        6.280  2.5302  1.819  10.905    0.00667    1.04 0.0612
+#> creat         7.691  7.6709 -6.256  21.746    0.34000    1.01 0.0577
 #> 
 #> Posterior summary of residual std. deviation:
 #>           Mean    SD 2.5% 97.5% GR-crit MCE/SD
-#> sigma_SBP 14.4 0.756   13    16    1.04 0.0612
+#> sigma_SBP 14.5 0.747 13.1  16.1    1.09 0.0577
 #> 
 #> 
 #> MCMC settings:
