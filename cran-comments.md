@@ -1,3 +1,33 @@
+# JointAI (version 1.2.0)
+
+## Round 1
+
+This release makes JointAI work with JAGS 5 and rjags 5 (rjags 5-5 is now on
+CRAN): with the current CRAN version of JointAI, models with random effects
+and Weibull survival models fail with JAGS 5. It also contains many bug fixes.
+
+### Test environments
+* local macOS 26.7.3, R 4.6.2, JAGS 5.0.2 (and JAGS 4.3.2 for the test suite)
+* windows-latest (via github actions), R release
+* ubuntu-latest (via github actions), R oldrel-1, release, devel
+* macOS-latest (via github actions), R release
+* win-builder (oldrelease, devel and release) <!-- TODO: run -->
+* macOS builder <!-- TODO: run -->
+
+
+### R CMD check results
+0 errors | 0 warnings | 0 notes <!-- TODO: update after win-builder -->
+
+* The NOTE on r-devel for version 1.1.0 ("Rd files without \usage:
+  'sharedParams.Rd'") is fixed: this Rd file no longer exists.
+
+
+### Reverse dependencies
+One reverse dependency: "remiod"; passed the check.
+
+---
+
+
 # JointAI (version 1.1.0)
 
 ## Round 1

@@ -1,6 +1,8 @@
-# JointAI (development version)
+# JointAI 1.2.0
 
-## Small improvements
+## New features
+* **JointAI** now works with JAGS 5 and **rjags** 5 (see the bug fixes below
+  for the details); JAGS 4 is still supported.
 * Labelled variables (class `"haven_labelled"` from **haven**, or `"labelled"`
   from **Hmisc** and older versions of **haven**), e.g., from data imported
   from SPSS, can now be used (#17). Variables with value labels are converted
@@ -8,6 +10,8 @@
   values. Variable labels are kept. SPSS user-defined missing values are not
   treated as missing. Labelled variables in `newdata` of `predict()` are
   converted in the same way, using the categories of the fitted model.
+
+## Small improvements
 * Clearer error messages: `plot_imp_distr()` applied to a fitted model now
   points to `get_MIdat()`; `residuals()` for JM and mlogit models says that
   residuals (not prediction) are not yet implemented; typo in the message for
