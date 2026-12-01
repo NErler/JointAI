@@ -8,15 +8,14 @@ and Weibull survival models fail with JAGS 5. It also contains many bug fixes.
 
 ### Test environments
 * local macOS 26.7.3, R 4.6.2, JAGS 5.0.2 (and JAGS 4.3.2 for the test suite)
-* windows-latest (via github actions), R release
-* ubuntu-latest (via github actions), R oldrel-1, release, devel
-* macOS-latest (via github actions), R release
-* win-builder (oldrelease, devel and release) <!-- TODO: run -->
-* macOS builder <!-- TODO: run -->
+* Windows Server 2025 10.0.26100 (via github actions), R 4.6.2
+* ubuntu 26.04.1 LTS (via github actions), R 4.5.3, 4.6.2, devel
+* macOS 26.7.2 (via github actions), R 4.6.2
+* win-builder (oldrelease, devel and release)
 
 
 ### R CMD check results
-0 errors | 0 warnings | 0 notes <!-- TODO: update after win-builder -->
+0 errors | 0 warnings | 0 notes
 
 * The NOTE on r-devel for version 1.1.0 ("Rd files without \usage:
   'sharedParams.Rd'") is fixed: this Rd file no longer exists.
