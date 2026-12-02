@@ -42,13 +42,13 @@ parallel); for `"phase and run"` a list with elements `adapt` and
 mod <- lm_imp(y ~ C1 + C2, data = wideDF, n.iter = 100, mess = FALSE)
 
 sum_duration(mod)
-#> Time difference of 0.02352667 secs
+#> Time difference of 0.03689027 secs
 sum_duration(mod, by = "phase")
 #> $adapt
-#> Time difference of 0.01750994 secs
+#> Time difference of 0.0258162 secs
 #> 
 #> $sample
-#> Time difference of 0.006016731 secs
+#> Time difference of 0.01107407 secs
 #> 
 # }
 ```
