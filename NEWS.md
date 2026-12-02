@@ -7,24 +7,6 @@
   lower-level variables. The warning gives an expression that fills in the
   missing values within the groups, in case the variable is indeed a variable
   of that level.
-* Labelled variables (class `"haven_labelled"` from **haven**, or `"labelled"`
-  from **Hmisc** and older versions of **haven**), e.g., from data imported
-  from SPSS, can now be used (#17). Variables with value labels are converted
-  to unordered factors (with a message); other labelled variables keep their
-  values. Variable labels are kept. SPSS user-defined missing values are not
-  treated as missing. Labelled variables in `newdata` of `predict()` are
-  converted in the same way, using the categories of the fitted model.
-* Clearer error messages: `plot_imp_distr()` applied to a fitted model now
-  points to `get_MIdat()`; `residuals()` for JM and mlogit models says that
-  residuals (not prediction) are not yet implemented; typo in the message for
-  coxph models fixed.
-* `sum_duration()`: the possible values of `by` are now listed in the
-  function definition, with the new default `"all"` (`NULL`, the earlier
-  default, still works); other values give an informative error instead of
-  returning `NULL`.
-* The deprecation warning of internal deprecated functions now names the
-  function also when it is called via `lapply()` (it said "'FUN' is deprecated"),
-  and the name of the replacement no longer has a trailing space.
 
 ## Bug fixes
 * `as.numeric()` of an incomplete binary factor in a formula (e.g.,
@@ -46,6 +28,41 @@
 * A function that JAGS does not know (e.g., `log10()` or `floor()`) applied
   to incomplete variables now gives an informative error instead of an error
   from JAGS.
+
+# JointAI 1.2.0
+
+## New features
+* **JointAI** now works with JAGS 5 and **rjags** 5 (see the bug fixes below
+  for the details); JAGS 4 is still supported.
+  Note: JAGS 5 chooses default initial values differently from JAGS 4. For
+  some models these values can be too close to the boundary of a
+  distribution, so that JAGS cannot initialise the model (e.g., "Node
+  inconsistent with parents"). This will be addressed in a future version of
+  **JointAI**. In the meantime, if this happens, try a different value of the
+  argument `seed`, or provide initial values via the argument `inits` instead
+  of relying on the default initial values of JAGS.
+* Labelled variables (class `"haven_labelled"` from **haven**, or `"labelled"`
+  from **Hmisc** and older versions of **haven**), e.g., from data imported
+  from SPSS, can now be used (#17). Variables with value labels are converted
+  to unordered factors (with a message); other labelled variables keep their
+  values. Variable labels are kept. SPSS user-defined missing values are not
+  treated as missing. Labelled variables in `newdata` of `predict()` are
+  converted in the same way, using the categories of the fitted model.
+
+## Small improvements
+* Clearer error messages: `plot_imp_distr()` applied to a fitted model now
+  points to `get_MIdat()`; `residuals()` for JM and mlogit models says that
+  residuals (not prediction) are not yet implemented; typo in the message for
+  coxph models fixed.
+* `sum_duration()`: the possible values of `by` are now listed in the
+  function definition, with the new default `"all"` (`NULL`, the earlier
+  default, still works); other values give an informative error instead of
+  returning `NULL`.
+* The deprecation warning of internal deprecated functions now names the
+  function also when it is called via `lapply()` (it said "'FUN' is deprecated"),
+  and the name of the replacement no longer has a trailing space.
+
+## Bug fixes
 * With rjags 5 and JAGS 5, the covariance matrices of the random effects
   (e.g., `D_y_id`) were not sampled ("Failed to set value trace monitor"), so
   that, e.g., `rd_vcov()` failed: rjags 5 cannot monitor single elements of a
@@ -207,9 +224,10 @@
     coefficients are named after the category they belong to (e.g., `fb`, `fc`
     instead of `f1`, `f2`). Results of such models fitted with earlier versions
     differ.
-  * In the development version, any factor with these contrasts stopped with an
-    error about the names of dummy variables. Complete factors with `contr.helmert`
-    work again, with coefficients `f1`, `f2`.
+  * In the development version after 1.1.0 (not released on CRAN), any factor
+    with these contrasts stopped with an error about the names of dummy
+    variables. Complete factors with `contr.helmert` work again, with
+    coefficients `f1`, `f2`.
 * In mixed models with random effects on two or more levels, the intercept and
   the covariates of a higher level were silently left out of the model if they
   could not be in the means of the random effects of that level. Their

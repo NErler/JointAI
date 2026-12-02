@@ -1,3 +1,44 @@
+# JointAI (version 1.2.0)
+
+## Round 2 (resubmission)
+
+The automatic pre-tests of round 1 gave one NOTE on Debian (r-devel):
+
+    Examples with CPU time > 2.5 times elapsed time
+            user system elapsed ratio
+    predDF 2.704      0   1.052  2.57
+
+The example of `predDF()` fitted a model with MCMC sampling in JAGS, which is
+not actually needed. The example now fits the model without MCMC sampling,
+taking much less CPU time. Nothing else changed.
+
+## Round 1
+
+This release makes JointAI work with JAGS 5 and rjags 5 (rjags 5-5 is now on
+CRAN): with the current CRAN version of JointAI, models with random effects
+and Weibull survival models fail with JAGS 5. It also contains many bug fixes.
+
+### Test environments
+* local macOS 26.7.3, R 4.6.2, JAGS 5.0.2 (and JAGS 4.3.2 for the test suite)
+* Windows Server 2025 10.0.26100 (via github actions), R 4.6.2
+* ubuntu 26.04.1 LTS (via github actions), R 4.5.3, 4.6.2, devel
+* macOS 26.7.2 (via github actions), R 4.6.2
+* win-builder (oldrelease, devel and release)
+
+
+### R CMD check results
+0 errors | 0 warnings | 0 notes
+
+* The NOTE on r-devel for version 1.1.0 ("Rd files without \usage:
+  'sharedParams.Rd'") is fixed: this Rd file no longer exists.
+
+
+### Reverse dependencies
+One reverse dependency: "remiod"; passed the check.
+
+---
+
+
 # JointAI (version 1.1.0)
 
 ## Round 1
