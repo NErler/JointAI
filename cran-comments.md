@@ -1,5 +1,17 @@
 # JointAI (version 1.2.0)
 
+## Round 2 (resubmission)
+
+The automatic pre-tests of round 1 gave one NOTE on Debian (r-devel):
+
+    Examples with CPU time > 2.5 times elapsed time
+            user system elapsed ratio
+    predDF 2.704      0   1.052  2.57
+
+The example of `predDF()` fitted a model with MCMC sampling in JAGS, which is
+not actually needed. The example now fits the model without MCMC sampling,
+taking much less CPU time. Nothing else changed.
+
 ## Round 1
 
 This release makes JointAI work with JAGS 5 and rjags 5 (rjags 5-5 is now on
