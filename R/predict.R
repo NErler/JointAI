@@ -15,8 +15,9 @@
 #' @seealso \code{\link{predict.JointAI}}, \code{\link{lme_imp}},
 #'   \code{\link{glm_imp}}, \code{\link{lm_imp}}
 #' @examples
-#' # fit a JointAI model
-#' mod <- lm_imp(y ~ C1 + C2 + M2, data = wideDF, n.iter = 100)
+#' # fit a JointAI model (predDF() only uses the model specification and the
+#' # data, so no MCMC sample is needed here)
+#' mod <- lm_imp(y ~ C1 + C2 + M2, data = wideDF, n.adapt = 0, n.iter = 0)
 #'
 #' # generate a data frame with varying "C2" and reference values for all other
 #' # variables in the model
