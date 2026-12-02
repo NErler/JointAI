@@ -1,6 +1,16 @@
 url: https://nerler.github.io/JointAI/
+
+# description shown on the social media card of the home page
+home:
+  description: An R package for Bayesian analysis of incomplete data.
+
 template:
   bootstrap: 5
+  # image on the social media cards (LinkedIn, Bluesky), ratio 1.91:1
+  opengraph:
+    image:
+      src: man/figures/JointAI_191.png
+      alt: "JointAI: An R package for Joint Analysis and Imputation"
   light-switch: true
   theme: arrow-light
   theme-dark: nord
